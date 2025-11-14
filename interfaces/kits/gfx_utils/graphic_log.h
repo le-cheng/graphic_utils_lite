@@ -25,6 +25,7 @@
 #include <stdio.h>
 #endif
 #endif
+#include <stdio.h>
 
 namespace OHOS {
 #if ENABLE_GRAPHIC_LOG
@@ -71,11 +72,11 @@ do {                                                                            
 #endif // __LITEOS__
 
 #else // ENABLE_GRAPHIC_LOG
-#define GRAPHIC_LOGF(...)
-#define GRAPHIC_LOGE(...)
-#define GRAPHIC_LOGW(...)
-#define GRAPHIC_LOGI(...)
-#define GRAPHIC_LOGD(...)
+#define GRAPHIC_LOGF(fmt, ...) do { printf("[%d]" fmt "\n", __LINE__, ##__VA_ARGS__); } while(0)
+#define GRAPHIC_LOGE(fmt, ...) do { printf("[%d][ERROR]" fmt "\n", __LINE__, ##__VA_ARGS__); } while(0)
+#define GRAPHIC_LOGW(fmt, ...) do { printf("[%d][WARN]" fmt "\n", __LINE__, ##__VA_ARGS__); } while(0)
+#define GRAPHIC_LOGI(fmt, ...) do { printf("[%d][INFO]" fmt "\n", __LINE__, ##__VA_ARGS__); } while(0)
+#define GRAPHIC_LOGD(fmt, ...) do { printf("[%d][DEBUG]" fmt "\n", __LINE__, ##__VA_ARGS__); } while(0)
 
 #endif // ENABLE_GRAPHIC_LOG
 } // namespace OHOS
